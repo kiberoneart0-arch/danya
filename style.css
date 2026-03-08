@@ -1,0 +1,255 @@
+﻿/* Общие стили и весенняя цветовая гамма */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #f9f1e0 0%, #f5d7b4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(5px);
+    border-radius: 60px 60px 40px 40px;
+    box-shadow: 0 20px 40px rgba(233, 150, 190, 0.3);
+    padding: 30px;
+    border: 3px solid white;
+}
+
+/* Шапка и поздравление */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #9e5c7d;
+    text-shadow: 3px 3px 0 #ffd9e8;
+    margin-bottom: 20px;
+    animation: bloom 2s ease-in-out;
+}
+
+@keyframes bloom {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.gif-image {
+    max-width: 200px;
+    border-radius: 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border: 5px solid white;
+    transition: transform 0.3s;
+}
+
+.gif-image:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+.message {
+    font-size: 1.4rem;
+    color: #ae6e8b;
+    margin-top: 20px;
+    background: rgba(255, 215, 230, 0.6);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+.signature {
+    font-weight: bold;
+    color: #d44d8a;
+    font-size: 1.8rem;
+    font-style: italic;
+}
+
+/* Стили игры */
+.game-section {
+    background: #fff2dd;
+    border-radius: 50px;
+    padding: 20px;
+    margin: 30px 0;
+    border: 3px dashed #ffb6c1;
+    box-shadow: inset 0 0 20px #ffe4e9;
+}
+
+.game-title {
+    text-align: center;
+    color: #7ba88b;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.game-instruction {
+    text-align: center;
+    color: #ad7a9b;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+#score {
+    font-weight: bold;
+    font-size: 2rem;
+    color: #e685b2;
+    background: white;
+    padding: 0 10px;
+    border-radius: 30px;
+    display: inline-block;
+    min-width: 60px;
+}
+
+.game-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 300px;
+}
+
+.flower-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    min-height: 120px;
+}
+
+/* Стили для цветов (создаются в JS) */
+.flower {
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+    animation: float 3s infinite ease-in-out;
+}
+
+.flower:hover {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 8px 8px rgba(210, 130, 180, 0.5));
+}
+
+.flower:active {
+    transform: scale(0.9);
+}
+
+/* Разные цвета для цветов (добавим в JS, но фон сделаем здесь) */
+.flower::after {
+    content: "🌸";
+    font-size: 4rem;
+    line-height: 1;
+    display: block;
+    text-align: center;
+}
+
+/* Альтернативные цветы через классы (для разнообразия) */
+.flower.tulip::after {
+    content: "🌷";
+}
+
+.flower.rose::after {
+    content: "🌹";
+}
+
+.flower.daisy::after {
+    content: "🌼";
+}
+
+.flower.sunflower::after {
+    content: "🌻";
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Ваза */
+.vase {
+    position: relative;
+    margin-top: 20px;
+}
+
+.vase-body {
+    width: 120px;
+    height: 100px;
+    background: linear-gradient(145deg, #b0c4de, #7a9eb3);
+    border-radius: 40px 40px 20px 20px;
+    border: 4px solid white;
+    box-shadow: 0 10px 0 #4f6a7a;
+}
+
+.vase-shadow {
+    width: 140px;
+    height: 20px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    margin-left: -10px;
+    filter: blur(3px);
+}
+
+/* Кнопка сброса */
+.reset-btn {
+    background: #ffa5c3;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    border-radius: 60px;
+    cursor: pointer;
+    margin: 20px auto 0;
+    display: block;
+    border: 3px solid white;
+    box-shadow: 0 5px 0 #b45f7a;
+    transition: 0.1s linear;
+    font-weight: bold;
+}
+
+.reset-btn:hover {
+    background: #ffb8d2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #b45f7a;
+}
+
+.reset-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 #b45f7a;
+}
+
+/* Подвал */
+.footer-message {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #b38697;
+    padding: 20px;
+    background: #fff0f3;
+    border-radius: 40px;
+    border: 2px solid white;
+}
+
+/* Адаптация под мобильные */
+@media (max-width: 500px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .game-title {
+        font-size: 1.3rem;
+    }
+    
+    .flower::after {
+        font-size: 3rem;
+    }
+}

@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, мама!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Основное поздравление (показывается всегда) -->
+        <div class="header">
+            <h1 class="title">🌸 С 8 Марта, Мама! 🌸</h1>
+            <div class="gift-section">
+                <img src="1.gif" alt="Поздравительная гифка" class="gif-image">
+            </div>
+            <p class="message">Этот маленький сюрприз для тебя от <span class="signature">Дани</span>!</p>
+        </div>
+
+        <!-- Интерактивная игра "Собери букет" -->
+        <div class="game-section">
+            <h2 class="game-title">🎮 Собери для мамы весенний букет 🎮</h2>
+            <p class="game-instruction">Кликай на цветы, чтобы собрать их в вазу. Собрано: <span id="score">0</span>/5</p>
+            
+            <div class="game-area">
+                <!-- Цветы будут созданы здесь с помощью JS -->
+                <div id="flower-container" class="flower-container"></div>
+                <!-- Ваза -->
+                <div class="vase">
+                    <div class="vase-body"></div>
+                    <div class="vase-shadow"></div>
+                </div>
+            </div>
+            
+            <!-- Кнопка сброса игры (появится после победы) -->
+            <button id="reset-game" class="reset-btn" style="display: none;">Собрать новый букет 🌷</button>
+        </div>
+
+        <!-- Дополнительное поздравление -->
+        <div class="footer-message">
+            <p>Ты самая лучшая! ❤️</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
